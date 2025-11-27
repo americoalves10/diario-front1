@@ -3,6 +3,11 @@ import axios from "axios";
 
 
 function Cadastro() {
+   const [matricula, setMatricula] = useState('');
+   const [nome, setNome] = useState('');
+   const [cpf, setCpf] = useState('');
+   const [dataNasc, setDataNasc] = useState('');
+   const [status, setStatus] = useState('');
    const [email, setEmail] = useState('');
    const [password, setPassword] = useState('');
 
@@ -21,15 +26,26 @@ function Cadastro() {
            const response = await axios.post(
                'http://localhost:3000/user/registro',
                {
-                   email: email,
-                   password: password,
+                    matricula: matricula,
+                    nome: nome,
+                    cpf: cpf,
+                    dataNasc: dataNasc,
+                    status: status,
+                    email: email,
+                    password: password,
                }
            );
           
            setMessage(`Usuário ${response.data.email} cadastro com sucesso!`);
 
-           setEmail('');
-           setPassword('');
+            setMatricula('');
+            setNome('');
+            setCpf('');
+            setDataNasc('');
+            setStatus('');
+            setEmail('');
+            setPassword('');
+
        } catch (err: any) {
            if (err.response && err.response.data) {
                const errorMessage = err.response.data.message;
@@ -49,8 +65,58 @@ function Cadastro() {
   
    return (
        <div style={{ maxWidth: '400px', margin: 'auto', padding: '20px' }}>
-           <h2>Formulário de Cadastro</h2>
+           <h2>CADASTRO DE ALUNOS</h2>
            <form onSubmit={handleSubmit}>
+               <div style={{ marginBottom: '10px' }}>
+                   <label>Matricula:</label>
+                   <input
+                       type="matricula"
+                       value={matricula}
+                       onChange={(e) => setMatricula(e.target.value)}
+                       required
+                       style={{ width: '100%', padding: '8px' }}
+                   />
+               </div>
+               <div style={{ marginBottom: '10px' }}>
+                   <label>Nome:</label>
+                   <input
+                       type="nome"
+                       value={nome}
+                       onChange={(e) => setNome(e.target.value)}
+                       required
+                       style={{ width: '100%', padding: '8px' }}
+                   />
+               </div>
+               <div style={{ marginBottom: '10px' }}>
+                   <label>Cpf:</label>
+                   <input
+                       type="cpf"
+                       value={cpf}
+                       onChange={(e) => setCpf(e.target.value)}
+                       required
+                       style={{ width: '100%', padding: '8px' }}
+                   />
+               </div>
+               <div style={{ marginBottom: '10px' }}>
+                   <label>DataNasc:</label>
+                   <input
+                       type="dataNasc"
+                       value={dataNasc}
+                       onChange={(e) => setDataNasc(e.target.value)}
+                       required
+                       style={{ width: '100%', padding: '8px' }}
+                   />
+               </div>
+               <div style={{ marginBottom: '10px' }}>
+                   <label>Status:</label>
+                   <input
+                       type="status"
+                       value={status}
+                       onChange={(e) => setStatus(e.target.value)}
+                       required
+                       style={{ width: '100%', padding: '8px' }}
+                   />
+               </div>
                <div style={{ marginBottom: '10px' }}>
                    <label>Email:</label>
                    <input
